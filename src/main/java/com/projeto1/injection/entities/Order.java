@@ -2,7 +2,7 @@ package com.projeto1.injection.entities;
 
 public class Order {
 
-    private Double total;
+    private Double basic;
 
     private Double discount;
 
@@ -11,14 +11,14 @@ public class Order {
     public Order(){
 
     }
-    public Order(Double total, Double discount, String code) {
-        this.total = total;
+    public Order(Double basic, Double discount, String code) {
+        this.basic = basic;
         this.discount = discount;
         this.code = code;
     }
 
-    public Double getTotal() {
-        return total;
+    public Double getBasic() {
+        return basic;
     }
 
     public Double getdiscount() {

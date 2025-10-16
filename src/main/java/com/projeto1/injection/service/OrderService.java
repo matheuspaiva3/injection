@@ -12,9 +12,9 @@ public class OrderService {
 
     public String calculateOrder(Order order){
 
-        Double discountValue = order.getTotal() * (order.getdiscount() / 100);
-        Double discountedValue = order.getTotal() - discountValue;
-        Double shippingPrice = shippingService.calculateShipping(order.getTotal());
+        Double discountValue = order.getBasic() * (order.getdiscount() / 100);
+        Double discountedValue = order.getBasic() - discountValue;
+        Double shippingPrice = shippingService.calculateShipping(order.getBasic());
         Double price = discountedValue + shippingPrice;
 
         String result = String.format("Pedido código %s \nValor total: R$ %.2f", order.getCode(),price);
