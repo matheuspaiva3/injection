@@ -8,16 +8,15 @@ import org.springframework.stereotype.Service;
 public class OrderService {
 
     @Autowired
-    DiscountService discountService;
-
-    @Autowired
     ShippingService shippingService;
 
     public String calculateOrder(Order order){
 
-        Double newTotal = discountService.applyDiscount(order);
+        Double discountValue = order.getTotal() * (order.getdiscount() / 100);
+        Double discountedValue = order.getTotal() - discountValue;
         Double shippingPrice = shippingService.calculateShipping(order.getTotal());
-        Double price = newTotal + shippingPrice;
+        Double price = discountedValue + shippingPrice;
+
         String result = String.format("Pedido código %s \nValor total: R$ %.2f", order.getCode(),price);
         return result;
     }
